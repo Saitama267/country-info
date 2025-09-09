@@ -1,0 +1,32 @@
+<div class="home-container">
+  <mat-card class="search-card">
+    <mat-form-field appearance="outline" class="w-100">
+      <mat-label>Search country</mat-label>
+      <input matInput [formControl]="search" placeholder="Enter country name" />
+    </mat-form-field>
+
+    <mat-nav-list *ngIf="filtered.length">
+      <a
+        mat-list-item
+        *ngFor="let c of filtered"
+        [routerLink]="['/country', c.countryCode]"
+      >
+        {{ c.name }}
+      </a>
+    </mat-nav-list>
+  </mat-card>
+
+<div class="random-section">
+  <h3>Random countries — next holiday</h3>
+  <div class="random-cards">
+    <mat-card *ngFor="let c of randomThree" class="holiday-card">
+      <mat-card-header>
+        <mat-card-title>{{ c.name }}</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <app-random-country [code]="c.countryCode"></app-random-country>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>
+

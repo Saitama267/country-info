@@ -1,0 +1,37 @@
+.title {
+  margin: 16px 0;
+  text-align: center;
+}
+
+.years-panel {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 20px;
+  
+}
+
+.holidays-card {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+.holiday-row {
+  display: flex;
+  flex-direction: column;
+}
+
+.holiday-date {
+  font-weight: bold;
+  color: #3f51b5;
+}
+
+.holiday-name {
+  font-size: 16px;
+}
+
+.holiday-type {
+  color: #757575;
+}

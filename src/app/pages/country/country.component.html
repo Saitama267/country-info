@@ -1,0 +1,31 @@
+<h2 class="title">Holidays in {{ code }} — {{ currentYear }}</h2>
+
+<div class="years-panel">
+  <button
+    mat-stroked-button
+    color="primary"
+    *ngFor="let y of years"
+    [disabled]="y === currentYear"
+    (click)="loadHolidays(y)"
+  >
+    {{ y }}
+  </button>
+</div>
+
+<mat-card class="holidays-card" *ngIf="holidays.length; else noHolidays">
+  <mat-list>
+    <mat-list-item *ngFor="let h of holidays">
+      <div class="holiday-row">
+        <span class="holiday-date">{{ h.date }}</span>
+        <span class="holiday-name">{{ h.localName }}</span>
+        <small *ngIf="h.types?.length" class="holiday-type">
+          ({{ h.types.join(', ') }})
+        </small>
+      </div>
+    </mat-list-item>
+  </mat-list>
+</mat-card>
+
+<ng-template #noHolidays>
+  <p>No holidays found for this year.</p>
+</ng-template>

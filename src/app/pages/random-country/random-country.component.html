@@ -1,0 +1,7 @@
+<div *ngIf="nextHoliday; else noData" class="holiday-info">
+  <span class="holiday-name">{{ nextHoliday.localName }}</span>
+  <span class="holiday-date">{{ nextHoliday.date }}</span>
+</div>
+<ng-template #noData>
+  <em>No upcoming holidays</em>
+</ng-template>
